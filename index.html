@@ -152,7 +152,6 @@
   .btn.ghost:hover{ background: #fff; }
   .hero-bio .meta{ justify-self: end; text-align: right; }
   .hero-bio .meta b{ display:block; font-family: var(--serif); font-size: 20px; font-weight: 600; }
-  .hero-bio .meta .clock{ font-family: var(--serif); font-size: 20px; font-weight: 300; color: var(--accent); }
   .hero-bio .meta .small{ display:block; margin-top: 4px; font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .04em; }
   @media (max-width: 760px){
     .hero-bio{ grid-template-columns: 1fr; }
@@ -392,7 +391,11 @@
 
   .schematic, .slide-media video{ margin: 0; background: #000; border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; overflow: hidden; }
   .schematic a{ display:block; position: relative; cursor: zoom-in; }
-  .schematic img{ width: 100%; display:block; max-height: 62vh; object-fit: contain; }
+  .schematic img{ width: 100%; display:block; height: auto; max-height: 62vh; object-fit: contain; }
+  .mini-fig{ margin-top: 12px; display:flex; align-items: center; gap: 14px; padding: 8px; color: rgba(255,255,255,0.6); font-size: 13px; text-decoration: none; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; transition: background .15s; }
+  .mini-fig:hover{ background: rgba(255,255,255,0.14); }
+  .mini-fig img{ width: 120px; height: 68px; object-fit: cover; border-radius: 8px; background: #000; display:block; }
+  .mini-fig b{ display:block; color: #fff; font-size: 15px; font-weight: 600; }
   .schematic .zoom-hint{ position: absolute; right: 10px; top: 10px; font-family: var(--mono); font-size: 10.5px; color: #fff; background: rgba(255,255,255,0.14); padding: 3px 8px; border-radius: 6px; opacity: 0; transition: opacity .15s; }
   .schematic a:hover .zoom-hint{ opacity: 1; }
   .schematic .cap{ margin: 0; padding: 10px 14px; color: rgba(255,255,255,0.6); border-top: 1px solid rgba(255,255,255,0.12); }
@@ -637,11 +640,11 @@
       <a class="brand" href="#top"><span class="dot"></span>Eric Klabel</a>
       <nav>
         <a href="#education" class="hide-sm">Education</a>
-        <a href="#skills" class="hide-sm">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#experience" class="hide-sm">Experience</a>
         <a href="#records">Records</a>
         <a href="#circuits" class="hide-sm">Circuits</a>
+        <a href="#skills" class="hide-sm">Skills</a>
         <a href="#contact" class="cta">Contact</a>
       </nav>
     </div>
@@ -678,7 +681,6 @@
         </div>
         <div class="meta">
           <b>Electrical Engineering, UIUC.</b>
-          <span class="clock" id="clock">&nbsp;</span>
           <span class="small">JAMES SCHOLAR · CLASS OF 2030</span>
         </div>
       </div>
@@ -706,7 +708,7 @@
     <section id="education">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div><span class="kicker"><span class="num">01</span> / Sheet</span><h2>Education</h2></div>
+          <div><span class="kicker"><span class="num">01</span></span><h2>Education</h2></div>
           <span class="idx">where I study</span>
         </div>
         <div class="card edu reveal">
@@ -728,36 +730,12 @@
       </div>
     </section>
 
-    <!-- ================= SKILLS ================= -->
-    <section id="skills">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div><span class="kicker"><span class="num">02</span> / Sheet</span><h2>Skills</h2></div>
-          <span class="idx">parts list</span>
-        </div>
-        <div class="skills-grid">
-          <div class="card skill-group wide reveal">
-            <h3>circuits &amp; systems <span class="count" id="tech-count"></span></h3>
-            <div class="chips" id="tech-skills"></div>
-          </div>
-          <div class="card skill-group reveal">
-            <h3>software <span class="count" id="sw-count"></span></h3>
-            <div class="chips" id="sw-skills"></div>
-          </div>
-          <div class="card skill-group reveal">
-            <h3>lab tools <span class="count" id="tool-count"></span></h3>
-            <div class="chips" id="tool-skills"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ================= PROJECTS ================= -->
     <section id="projects">
       <div class="wrap">
         <div class="launcher-stage reveal" id="launcherStage">
           <button class="launcher" id="openViewer" type="button" aria-haspopup="dialog">
-            <span class="l-top"><span>03 / SELECTED WORK</span><span class="n" id="projCount">05</span></span>
+            <span class="l-top"><span>02 / SELECTED WORK</span><span class="n" id="projCount">05</span></span>
             <span class="l-word">Projects</span>
             <span class="l-hint">click to scroll through them →</span>
           </button>
@@ -798,13 +776,19 @@
                 </div>
               </div>
             </div>
-            <figure class="schematic slide-media">
-              <a href="media/flappy-bird-schematic.png" target="_blank" rel="noopener">
-                <img src="media/flappy-bird-schematic.png" alt="Work-in-progress schematic of the Flappy Bird circuit: 555 timer clocks, binary counters, adder, decoders, multiplexers, and an 8x8 LED matrix" loading="lazy">
-                <span class="zoom-hint">OPEN FULL SIZE ↗</span>
+            <div class="slide-media">
+              <figure class="schematic">
+                <a href="media/flappy-bird-breadboard.webp" target="_blank" rel="noopener">
+                  <img src="media/flappy-bird-breadboard.webp" width="1488" height="1029" alt="Labeled photo of the Flappy Bird breadboard: 555 timers, bit counters, comparators, adders, decoders and logic gates wired to an 8x8 LED matrix showing the bird and a pipe, with a seven-segment score display" loading="lazy">
+                  <span class="zoom-hint">OPEN FULL SIZE ↗</span>
+                </a>
+                <figcaption class="cap"><span>THE BREADBOARD, LABELED</span></figcaption>
+              </figure>
+              <a class="mini-fig" href="media/flappy-bird-schematic.png" target="_blank" rel="noopener">
+                <img src="media/flappy-bird-schematic.png" alt="Work-in-progress schematic of the Flappy Bird circuit" loading="lazy">
+                <span><b>See the schematic ↗</b>work in progress</span>
               </a>
-              <figcaption class="cap"><span>FIG. 3 — CURRENT SCHEMATIC</span><span>WORK IN PROGRESS</span></figcaption>
-            </figure>
+            </div>
           </div>
           <div class="scroll-hint">scroll ↓</div>
         </article>
@@ -874,7 +858,7 @@
     <section id="experience">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div><span class="kicker"><span class="num">04</span> / Sheet</span><h2>Experience</h2></div>
+          <div><span class="kicker"><span class="num">03</span></span><h2>Experience</h2></div>
           <span class="idx">where I've worked</span>
         </div>
         <!-- LinkedIn-style list. Add a job by copying one .exp-item.
@@ -969,7 +953,7 @@
     <section id="records">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div><span class="kicker"><span class="num">05</span> / Passion</span><h2>World Records</h2></div>
+          <div><span class="kicker"><span class="num">04</span> / Passion</span><h2>World Records</h2></div>
           <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
             <path id="stampPath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" fill="none"/>
             <text><textPath href="#stampPath">2× GUINNESS WORLD RECORDS · BUILT BY HAND · </textPath></text>
@@ -1031,7 +1015,7 @@
     <section id="awards">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div><span class="kicker"><span class="num">06</span> / Sheet</span><h2>Awards</h2></div>
+          <div><span class="kicker"><span class="num">05</span></span><h2>Awards</h2></div>
           <span class="idx">trophy shelf</span>
         </div>
         <div class="awards-layout">
@@ -1067,7 +1051,7 @@
     <section id="circuits">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div><span class="kicker"><span class="num">07</span> / Sheet</span><h2>Circuits</h2></div>
+          <div><span class="kicker"><span class="num">06</span></span><h2>Circuits</h2></div>
           <span class="idx">on the bench</span>
         </div>
         <div class="card bench reveal">
@@ -1094,6 +1078,30 @@
       </div>
     </section>
 
+    <!-- ================= SKILLS ================= -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><span class="kicker"><span class="num">07</span></span><h2>Skills</h2></div>
+          <span class="idx">parts list</span>
+        </div>
+        <div class="skills-grid">
+          <div class="card skill-group wide reveal">
+            <h3>circuits &amp; systems <span class="count" id="tech-count"></span></h3>
+            <div class="chips" id="tech-skills"></div>
+          </div>
+          <div class="card skill-group reveal">
+            <h3>software <span class="count" id="sw-count"></span></h3>
+            <div class="chips" id="sw-skills"></div>
+          </div>
+          <div class="card skill-group reveal">
+            <h3>lab tools <span class="count" id="tool-count"></span></h3>
+            <div class="chips" id="tool-skills"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ================= CONTACT ================= -->
@@ -1114,7 +1122,7 @@
       </div>
       <div class="foot-note">
         <span>© <span id="rev-date">2026</span> Eric Klabel</span>
-        <span>DRAWN BY E.K. · SHEET 8 OF 8</span>
+        <span>DRAWN BY E.K.</span>
       </div>
     </div>
   </footer>
@@ -1129,7 +1137,7 @@
     "Flip-Flops","Transistor Circuits"
   ];
   const swSkills = ["Java","Python","C++"];
-  const toolSkills = ["KiCad","Multisim","Falstad","Fusion 360","Onshape","Oscilloscope","Multimeter","Serial Plotter"];
+  const toolSkills = ["KiCad","Multisim","Falstad","LTspice","Fusion 360","Onshape","Oscilloscope","Multimeter","Serial Plotter"];
 
   function fillChips(id, items){
     document.getElementById(id).innerHTML = items.map(item => `<span class="chip">${item}</span>`).join('');
@@ -1141,13 +1149,6 @@
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  // ---- live clock in the hero ------------------------------------------
-  const clock = document.getElementById('clock');
-  function tick(){
-    clock.textContent = new Date().toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-  }
-  tick(); setInterval(tick, 15000);
 
   // ---- vertical LED scroll gauge ---------------------------------------
   // LEDs down the left edge light up as you scroll; click one to jump there.
