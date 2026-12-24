@@ -383,6 +383,7 @@
   .slide li::marker{ color: var(--accent); }
   .status{ font-family: var(--hand); font-size: 22px; color: var(--accent-glow); display:inline-flex; align-items: center; gap: 8px; }
   .status::before{ content:""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: pulse 1.6s ease-in-out infinite; }
+  .status.done::before{ background: #5BD08A; box-shadow: 0 0 8px #5BD08A; animation: none; }
   @keyframes pulse{ 0%,100%{ opacity: 1; } 50%{ opacity: .3; } }
   .subsystems{ margin-top: 20px; }
   .subsystems .label{ font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,0.5); }
@@ -665,7 +666,7 @@
           <p class="bio">
             Freshman <strong>Electrical Engineering</strong> student at the University of Illinois
             Urbana&#8209;Champaign. I build circuits, embedded systems, and the sensor stacks
-            that let robots know where they are. Right now I'm building <em>Flappy Bird</em> out of
+            that let robots know where they are. I built <em>Flappy Bird</em> out of
             nothing but logic chips and 555 timers.
           </p>
           <div class="cta-row">
@@ -754,22 +755,23 @@
         <article class="slide has-media">
           <div class="slide-inner">
             <div class="slide-text">
-              <div class="s-meta"><span class="s-num">P—00</span><span class="status">in progress</span></div>
+              <div class="s-meta"><span class="s-num">P—00</span><span class="status done">finished</span></div>
               <h3>Flappy Bird, Built from Discrete Electrical Components</h3>
               <div class="s-meta" style="margin-top:14px"><span class="s-role">NO MICROCONTROLLER · NO SOFTWARE</span></div>
               <ul>
                 <li>Engineered position-tracking logic for the bird and pipes using several cascaded 4-bit binary counters to represent x/y coordinates, replacing what would typically be software-based coordinate tracking.</li>
                 <li>Designed game logic, including scoring and collision detection, using logic gates, clock circuits, operational amplifiers, and 4-to-16 line decoders, with several feedback loops to simulate gravity and flying physics.</li>
-                <li>Developing the full circuit in KiCad, integrating discrete logic with an 8x8 LED matrix as the display for the video game.</li>
+                <li>Developed the completed circuit in KiCad, integrating discrete logic with an 8x8 LED matrix as the display for the video game.</li>
               </ul>
               <div class="subsystems">
-                <span class="label">IN THE CURRENT SCHEMATIC</span>
+                <span class="label">WHAT'S INSIDE</span>
                 <div class="chips">
-                  <span class="chip">555 timers (pipe x/y clocks)</span>
+                  <span class="chip">555 timers</span>
                   <span class="chip">Binary counters</span>
                   <span class="chip">4-bit adder</span>
+                  <span class="chip">Comparators</span>
                   <span class="chip">Pipe-gap encoder</span>
-                  <span class="chip">Pipe / bird multiplexer</span>
+                  <span class="chip">Multiplexer</span>
                   <span class="chip">3-to-8 decoders</span>
                   <span class="chip">8x8 LED matrix</span>
                   <span class="chip">7-segment score</span>
@@ -785,8 +787,8 @@
                 <figcaption class="cap"><span>THE BREADBOARD, LABELED</span></figcaption>
               </figure>
               <a class="mini-fig" href="media/flappy-bird-schematic.png" target="_blank" rel="noopener">
-                <img src="media/flappy-bird-schematic.png" alt="Work-in-progress schematic of the Flappy Bird circuit" loading="lazy">
-                <span><b>See the schematic ↗</b>work in progress</span>
+                <img src="media/flappy-bird-schematic.png" alt="Design-stage schematic of the Flappy Bird circuit" loading="lazy">
+                <span><b>See the schematic ↗</b>from the design stage</span>
               </a>
             </div>
           </div>
