@@ -246,6 +246,7 @@
     background: var(--ink); color: #fff;
     font-family: var(--mono); font-weight: 600; font-size: 14px;
   }
+  .edu + .edu{ margin-top: 16px; }
   .edu-body{ flex: 1; min-width: 0; }
   .edu-line{ display:flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; align-items: baseline; }
   .edu-line .school{ font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 500; line-height: 1.15; }
@@ -430,43 +431,13 @@
   .g-item img, .slide-media video.g-item{ width: 100%; height: 100%; max-height: none; object-fit: contain; display:block; border: 0; border-radius: 0; }
   .g-item .zoom-hint{ position: absolute; right: 10px; top: 10px; font-family: var(--mono); font-size: 10.5px; color: #fff; background: rgba(14,34,54,0.8); padding: 3px 8px; border-radius: 6px; opacity: 0; transition: opacity .15s; }
   .g-item:hover .zoom-hint, .g-item:focus-visible .zoom-hint{ opacity: 1; }
-  .g-thumbs{ margin-top: 12px; display:grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .g-thumbs{ margin-top: 12px; display:grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
   .g-thumbs button{ appearance: none; cursor: pointer; font: inherit; font-size: 13px; color: rgba(255,255,255,0.7); padding: 0 0 7px; text-align: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; overflow: hidden; transition: background .15s, border-color .15s, color .15s; }
   .g-thumbs img{ width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display:block; margin-bottom: 6px; background: #000; }
   .g-thumbs button:hover{ background: rgba(255,255,255,0.14); color: #fff; }
   .g-thumbs button.on{ border-color: var(--accent); color: #fff; }
   .scroll-hint{ position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%) rotate(-3deg); font-family: var(--hand); font-size: 22px; color: rgba(255,255,255,0.55); }
   body.viewer-open{ overflow: hidden; }
-
-  /* ---------- circuits bench (empty for now) ---------- */
-  .bench{
-    padding: clamp(26px, 4vw, 44px);
-    display:grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center;
-    border: 2px dashed rgba(46,92,125,0.35);
-    background: rgba(255,255,255,0.4);
-  }
-  .bench svg{ width: clamp(150px, 20vw, 230px); height: auto; display:block; }
-  .bench h3{ font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.1; }
-  .bench p{ margin-top: 10px; color: var(--muted); max-width: 52ch; }
-  .bench .status-pill{
-    display:inline-flex; align-items:center; gap: 8px; margin-bottom: 12px;
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: .05em; color: var(--line);
-    background: rgba(46,92,125,0.09); padding: 4px 11px; border-radius: 999px;
-  }
-  .bench .status-pill::before{ content:""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1.6s ease-in-out infinite; }
-  .slots{ margin-top: 16px; display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .slot{
-    min-height: 120px; border-radius: var(--radius);
-    border: 1.5px dashed rgba(46,92,125,0.28);
-    display:flex; flex-direction: column; justify-content: space-between;
-    padding: 14px 16px;
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: .05em; color: var(--muted);
-  }
-  .slot b{ font-family: var(--serif); font-size: 1.5rem; font-weight: 300; color: rgba(21,48,74,0.35); letter-spacing: -0.02em; }
-  @media (max-width: 760px){
-    .bench{ grid-template-columns: 1fr; }
-    .slots{ grid-template-columns: 1fr; }
-  }
 
   /* ---------- world records ---------- */
   .stamp{ width: 120px; height: 120px; flex: none; color: var(--accent); animation: spin 22s linear infinite; }
@@ -651,7 +622,6 @@
   .contact-links a .lbl{ flex: none; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,0.55); }
   .contact-links a:hover{ padding-left: 10px; color: var(--accent-glow); }
   @media (max-width: 820px){ .contact-card{ grid-template-columns: 1fr; } }
-  .foot-note{ margin-top: 22px; display:flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
 
   /* ---------- reveal on scroll ---------- */
   .reveal{ opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
@@ -676,9 +646,8 @@
       <nav>
         <a href="#education" class="hide-sm">Education</a>
         <a href="#projects">Projects</a>
-        <a href="#experience" class="hide-sm">Experience</a>
         <a href="#records">Records</a>
-        <a href="#circuits" class="hide-sm">Circuits</a>
+        <a href="#experience" class="hide-sm">Experience</a>
         <a href="#skills" class="hide-sm">Skills</a>
         <a href="#contact" class="cta">Contact</a>
       </nav>
@@ -789,6 +758,15 @@
             </div>
           </div>
         </div>
+        <div class="card edu reveal">
+          <div class="edu-icon">NVHS</div>
+          <div class="edu-body">
+            <div class="edu-line">
+              <span class="school">Neuqua Valley High School</span>
+            </div>
+            <p class="edu-meta">Robotics Club, four years · President of the Executive Board</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -858,10 +836,46 @@
           <div class="scroll-hint">scroll ↓</div>
         </article>
 
+        <article class="slide has-media">
+          <div class="slide-inner">
+            <div class="slide-text">
+              <div class="s-meta"><span class="s-num">P—01</span><span class="s-role">DORM PROJECT</span></div>
+              <h3>Kiwi, a Dorm Bathroom Door Sensor</h3>
+              <ul>
+                <li>Built a compact, battery-powered sensor unit that mounts on the wall beside a dorm bathroom door, with a laser distance sensor aimed at the door.</li>
+                <li>Soldered the circuit on perfboard: an ESP32 board, a VL53L0X time-of-flight sensor, and a voltage regulator fed by a two-cell battery pack.</li>
+                <li>Modeled the enclosure in CAD, with a slide-out tray for the electronics and batteries, and 3D printed it.</li>
+              </ul>
+              <div class="subsystems">
+                <span class="label">WHAT'S INSIDE</span>
+                <div class="chips">
+                  <span class="chip">ESP32</span>
+                  <span class="chip">VL53L0X distance sensor</span>
+                  <span class="chip">Voltage regulator</span>
+                  <span class="chip">Two-cell battery pack</span>
+                  <span class="chip">3D-printed enclosure</span>
+                </div>
+              </div>
+            </div>
+            <div class="slide-media gallery">
+              <div class="g-stage">
+                <a class="g-item on" href="media/kiwi-door.webp" target="_blank" rel="noopener"><img src="media/kiwi-door.webp" alt="The white 3D-printed Kiwi unit mounted on a tiled wall beside a wooden bathroom door" loading="lazy"><span class="zoom-hint">OPEN FULL SIZE ↗</span></a>
+                <a class="g-item" href="media/kiwi-electronics.webp" target="_blank" rel="noopener"><img src="media/kiwi-electronics.webp" alt="Kiwi electronics: ESP32 board and voltage regulator on perfboard, wired to a VL53L0X distance sensor and a two-cell battery holder" loading="lazy"><span class="zoom-hint">OPEN FULL SIZE ↗</span></a>
+                <a class="g-item" href="media/kiwi-cad.webp" target="_blank" rel="noopener"><img src="media/kiwi-cad.webp" alt="CAD model of the Kiwi enclosure with its electronics tray slid out" loading="lazy"><span class="zoom-hint">OPEN FULL SIZE ↗</span></a>
+              </div>
+              <div class="g-thumbs">
+                <button type="button" class="on"><img src="media/kiwi-door.webp" alt="" loading="lazy"><span>Mounted</span></button>
+                <button type="button"><img src="media/kiwi-electronics.webp" alt="" loading="lazy"><span>Electronics</span></button>
+                <button type="button"><img src="media/kiwi-cad.webp" alt="" loading="lazy"><span>CAD</span></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <article class="slide">
           <div class="slide-inner">
             <div class="slide-text">
-              <div class="s-meta"><span class="s-num">P—01</span><span class="s-role">LEAD ELECTRICAL DESIGNER</span></div>
+              <div class="s-meta"><span class="s-num">P—02</span><span class="s-role">LEAD ELECTRICAL DESIGNER</span></div>
               <h3>FIRST Robotics Competition — Robot Design</h3>
               <ul>
                 <li>Integrated analog sensors and control systems — cameras, motor encoders, and optical sensors — for game element tracking, improving odometry accuracy by 45% and enabling precise goal-scoring localization.</li>
@@ -874,7 +888,7 @@
         <article class="slide has-media">
           <div class="slide-inner">
             <div class="slide-text">
-              <div class="s-meta"><span class="s-num">P—02</span><span class="s-role">PERSONAL PROJECT</span></div>
+              <div class="s-meta"><span class="s-num">P—03</span><span class="s-role">PERSONAL PROJECT</span></div>
               <h3>Arduino LED Array &amp; Embedded Control System</h3>
               <ul>
                 <li>Designed and built an interactive 30+ LED array driven by an Arduino, written in C++.</li>
@@ -891,7 +905,7 @@
         <article class="slide">
           <div class="slide-inner">
             <div class="slide-text">
-              <div class="s-meta"><span class="s-num">P—03</span><span class="s-role">DUAL CREDIT ELECTRONICS PROJECT</span></div>
+              <div class="s-meta"><span class="s-num">P—04</span><span class="s-role">DUAL CREDIT ELECTRONICS PROJECT</span></div>
               <h3>Digital Birthday Display Circuit</h3>
               <ul>
                 <li>Designed a sequential digital circuit that displays a pre-stored birth date across six seven-segment displays: one button press steps the display from zero up to the stored date.</li>
@@ -905,7 +919,7 @@
         <article class="slide">
           <div class="slide-inner">
             <div class="slide-text">
-              <div class="s-meta"><span class="s-num">P—04</span><span class="s-role">AI-ASSISTED HARDWARE ENGINEERING</span></div>
+              <div class="s-meta"><span class="s-num">P—05</span><span class="s-role">AI-ASSISTED HARDWARE ENGINEERING</span></div>
               <h3>Transformium AI Swarm</h3>
               <ul>
                 <li>Designed a multi-agent AI system where specialized agents across Mechanical, Electrical, and Systems teams collaborate under a chief coordinating agent to reduce single-model blind spots in combat-robot design.</li>
@@ -919,11 +933,73 @@
       </div>
     </section>
 
+    <!-- ================= WORLD RECORDS ================= -->
+    <section id="records">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><span class="kicker"><span class="num">03</span> / Passion</span><h2>World Records</h2></div>
+          <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+            <path id="stampPath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" fill="none"/>
+            <text><textPath href="#stampPath">2× GUINNESS WORLD RECORDS · BUILT BY HAND · </textPath></text>
+            <circle cx="60" cy="60" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <text x="60" y="66" text-anchor="middle" style="font-family:'Newsreader',serif;font-size:20px;letter-spacing:0">2×</text>
+          </svg>
+        </div>
+
+        <div class="records-grid">
+          <article class="card record has-photo reveal" tabindex="0" aria-label="Tallest Popsicle Stick Structure, hover or tap to see the tower">
+            <svg class="art" data-tower="popsicle" viewBox="0 0 120 400" aria-hidden="true"></svg>
+            <span class="rec-badge">PREVIOUS RECORD HOLDER · NOV 2020</span>
+            <div class="rec-big">20.20<small>ft</small></div>
+            <h3 class="rec-title">Tallest Popsicle Stick Structure</h3>
+            <p class="rec-text">Over several months, I used wood and hot glue to make long lines of popsicle sticks, then connected them with truss triangle structures, eventually creating a 20.20-foot-tall tower.</p>
+            <div class="rec-facts">
+              <span class="tag">Popsicle sticks</span>
+              <span class="tag">Hot glue</span>
+              <span class="tag">Truss triangles</span>
+            </div>
+            <div class="rec-links">
+              <a href="https://www.guinnessworldrecords.com/news/2021/5/12-year-old-boy-constructs-the-worlds-tallest-popsicle-stick-structure-659984" target="_blank" rel="noopener">Read the story <span class="src">GUINNESS WORLD RECORDS ↗</span></a>
+              <a href="https://patch.com/illinois/naperville/naperville-teens-popsicle-stick-hobby-becomes-world-record%C2%A0" target="_blank" rel="noopener">In the news <span class="src">NAPERVILLE PATCH ↗</span></a>
+            </div>
+            <span class="photo-hint">hover to see the tower ↗</span>
+            <figure class="rec-photo contain" aria-hidden="true">
+              <img class="backdrop" src="media/popsicle-tower.png" alt="" loading="lazy">
+              <img src="media/popsicle-tower.png" alt="" loading="lazy">
+              <figcaption><b>20.20 ft</b><span>POPSICLE STICK TOWER · NOV 2020</span></figcaption>
+            </figure>
+          </article>
+
+          <article class="card record has-photo reveal" tabindex="0" aria-label="Tallest Toothpick Structure, hover or tap to see the tower">
+            <svg class="art" data-tower="toothpick" viewBox="0 0 120 400" aria-hidden="true"></svg>
+            <span class="rec-badge current">CURRENT RECORD HOLDER · OCT 2025</span>
+            <div class="rec-big">17.32<small>ft</small></div>
+            <h3 class="rec-title">Tallest Toothpick Structure</h3>
+            <p class="rec-text">Five years after the popsicle stick tower, I built an Eiffel Tower out of more than 20,000 toothpicks and 400 glue sticks. A professional land surveyor measured it at 17.32 feet.</p>
+            <div class="rec-facts">
+              <span class="tag">20,000+ toothpicks</span>
+              <span class="tag">400 glue sticks</span>
+              <span class="tag">Eiffel Tower design</span>
+            </div>
+            <div class="rec-links">
+              <a href="https://www.youtube.com/watch?v=YrUmjujMscE" target="_blank" rel="noopener">Watch the video <span class="src">YOUTUBE ↗</span></a>
+              <a href="https://www.nctv17.org/news/naperville-teen-sets-world-record-for-tallest-toothpick-tower/" target="_blank" rel="noopener">In the news <span class="src">NCTV17 ↗</span></a>
+            </div>
+            <span class="photo-hint">hover to see the tower ↗</span>
+            <figure class="rec-photo" aria-hidden="true">
+              <img src="media/toothpick-tower.webp" alt="" loading="lazy">
+              <figcaption><b>17.32 ft</b><span>TOOTHPICK EIFFEL TOWER · OCT 2025</span></figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= EXPERIENCE ================= -->
     <section id="experience">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div><span class="kicker"><span class="num">03</span></span><h2>Experience</h2></div>
+          <div><span class="kicker"><span class="num">04</span></span><h2>Experience</h2></div>
           <span class="idx">where I've worked</span>
         </div>
         <!-- LinkedIn-style list. Add a job by copying one .exp-item.
@@ -1014,67 +1090,6 @@
         </div>
       </div>
     </section>
-    <!-- ================= WORLD RECORDS ================= -->
-    <section id="records">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div><span class="kicker"><span class="num">04</span> / Passion</span><h2>World Records</h2></div>
-          <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
-            <path id="stampPath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" fill="none"/>
-            <text><textPath href="#stampPath">2× GUINNESS WORLD RECORDS · BUILT BY HAND · </textPath></text>
-            <circle cx="60" cy="60" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <text x="60" y="66" text-anchor="middle" style="font-family:'Newsreader',serif;font-size:20px;letter-spacing:0">2×</text>
-          </svg>
-        </div>
-
-        <div class="records-grid">
-          <article class="card record has-photo reveal" tabindex="0" aria-label="Tallest Popsicle Stick Structure, hover or tap to see the tower">
-            <svg class="art" data-tower="popsicle" viewBox="0 0 120 400" aria-hidden="true"></svg>
-            <span class="rec-badge">PREVIOUS RECORD HOLDER · NOV 2020</span>
-            <div class="rec-big">20.20<small>ft</small></div>
-            <h3 class="rec-title">Tallest Popsicle Stick Structure</h3>
-            <p class="rec-text">Over several months, I used wood and hot glue to make long lines of popsicle sticks, then connected them with truss triangle structures, eventually creating a 20.20-foot-tall tower.</p>
-            <div class="rec-facts">
-              <span class="tag">Popsicle sticks</span>
-              <span class="tag">Hot glue</span>
-              <span class="tag">Truss triangles</span>
-            </div>
-            <div class="rec-links">
-              <a href="https://www.guinnessworldrecords.com/news/2021/5/12-year-old-boy-constructs-the-worlds-tallest-popsicle-stick-structure-659984" target="_blank" rel="noopener">Read the story <span class="src">GUINNESS WORLD RECORDS ↗</span></a>
-              <a href="https://patch.com/illinois/naperville/naperville-teens-popsicle-stick-hobby-becomes-world-record%C2%A0" target="_blank" rel="noopener">In the news <span class="src">NAPERVILLE PATCH ↗</span></a>
-            </div>
-            <span class="photo-hint">hover to see the tower ↗</span>
-            <figure class="rec-photo contain" aria-hidden="true">
-              <img class="backdrop" src="media/popsicle-tower.png" alt="" loading="lazy">
-              <img src="media/popsicle-tower.png" alt="" loading="lazy">
-              <figcaption><b>20.20 ft</b><span>POPSICLE STICK TOWER · NOV 2020</span></figcaption>
-            </figure>
-          </article>
-
-          <article class="card record has-photo reveal" tabindex="0" aria-label="Tallest Toothpick Structure, hover or tap to see the tower">
-            <svg class="art" data-tower="toothpick" viewBox="0 0 120 400" aria-hidden="true"></svg>
-            <span class="rec-badge current">CURRENT RECORD HOLDER · OCT 2025</span>
-            <div class="rec-big">17.32<small>ft</small></div>
-            <h3 class="rec-title">Tallest Toothpick Structure</h3>
-            <p class="rec-text">Five years after the popsicle stick tower, I built an Eiffel Tower out of more than 20,000 toothpicks and 400 glue sticks. A professional land surveyor measured it at 17.32 feet.</p>
-            <div class="rec-facts">
-              <span class="tag">20,000+ toothpicks</span>
-              <span class="tag">400 glue sticks</span>
-              <span class="tag">Eiffel Tower design</span>
-            </div>
-            <div class="rec-links">
-              <a href="https://www.youtube.com/watch?v=YrUmjujMscE" target="_blank" rel="noopener">Watch the video <span class="src">YOUTUBE ↗</span></a>
-              <a href="https://www.nctv17.org/news/naperville-teen-sets-world-record-for-tallest-toothpick-tower/" target="_blank" rel="noopener">In the news <span class="src">NCTV17 ↗</span></a>
-            </div>
-            <span class="photo-hint">hover to see the tower ↗</span>
-            <figure class="rec-photo" aria-hidden="true">
-              <img src="media/toothpick-tower.webp" alt="" loading="lazy">
-              <figcaption><b>17.32 ft</b><span>TOOTHPICK EIFFEL TOWER · OCT 2025</span></figcaption>
-            </figure>
-          </article>
-        </div>
-      </div>
-    </section>
 
     <!-- ================= AWARDS ================= -->
     <section id="awards">
@@ -1112,42 +1127,11 @@
       </div>
     </section>
 
-    <!-- ================= CIRCUITS (bench) ================= -->
-    <section id="circuits">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div><span class="kicker"><span class="num">06</span></span><h2>Circuits</h2></div>
-          <span class="idx">on the bench</span>
-        </div>
-        <div class="card bench reveal">
-          <svg viewBox="0 0 220 150" aria-hidden="true">
-            <rect x="4" y="4" width="212" height="142" rx="10" fill="#fff" stroke="#2E5C7D" stroke-width="2"/>
-            <rect x="4" y="68" width="212" height="14" fill="#EAF5FC"/>
-            <g fill="#BFD3E2" id="bbHoles"></g>
-            <line x1="14" y1="16" x2="206" y2="16" stroke="#E4572E" stroke-width="2"/>
-            <line x1="14" y1="134" x2="206" y2="134" stroke="#3A86FF" stroke-width="2"/>
-            <circle cx="110" cy="75" r="7" fill="none" stroke="#E8892B" stroke-width="2" stroke-dasharray="3 3"/>
-          </svg>
-          <div>
-            <span class="status-pill">0 CIRCUITS · FIRST BUILD COMING SOON</span>
-            <h3>The bench is clear, for now.</h3>
-            <p>This is where I'll post the circuits I'm working on next: schematics, breadboard photos, scope captures, and what I learned along the way.</p>
-          </div>
-        </div>
-        <!-- EDIT ME: replace an empty slot with a real circuit card when you have one -->
-        <div class="slots reveal">
-          <div class="slot"><span>BENCH SLOT 01</span><b>empty</b></div>
-          <div class="slot"><span>BENCH SLOT 02</span><b>empty</b></div>
-          <div class="slot"><span>BENCH SLOT 03</span><b>empty</b></div>
-        </div>
-      </div>
-    </section>
-
     <!-- ================= SKILLS ================= -->
     <section id="skills">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div><span class="kicker"><span class="num">07</span></span><h2>Skills</h2></div>
+          <div><span class="kicker"><span class="num">06</span></span><h2>Skills</h2></div>
           <span class="idx">parts list</span>
         </div>
         <div class="skills-grid">
@@ -1174,7 +1158,7 @@
     <div class="wrap">
       <div class="contact-card reveal">
         <div>
-          <span class="kicker">08 / Contact</span>
+          <span class="kicker">07 / Contact</span>
           <h2 class="contact-big">Let's build <em>something.</em></h2>
           <p class="contact-sub">Open to research, internships, and project teams in circuits, embedded systems, and robotics. Based in Naperville, Illinois.</p>
         </div>
@@ -1184,10 +1168,6 @@
           <a href="https://www.linkedin.com/in/eric-klabel-440b63257/" target="_blank" rel="noopener"><span>Eric Klabel</span><span class="lbl">LINKEDIN ↗</span></a>
           <a href="https://github.com/MilkyMustache" target="_blank" rel="noopener"><span>MilkyMustache</span><span class="lbl">GITHUB ↗</span></a>
         </div>
-      </div>
-      <div class="foot-note">
-        <span>© <span id="rev-date">2026</span> Eric Klabel</span>
-        <span>DRAWN BY E.K.</span>
       </div>
     </div>
   </footer>
@@ -1282,15 +1262,6 @@
       if(!matchMedia('(hover: hover)').matches) card.classList.toggle('show');
     });
   });
-
-  const holes = document.getElementById('bbHoles');
-  if(holes){
-    let h = '';
-    for(let x = 22; x <= 200; x += 12){
-      for(const y of [28, 38, 48, 58, 92, 102, 112, 122]) h += `<circle cx="${x}" cy="${y}" r="2"/>`;
-    }
-    holes.innerHTML = h;
-  }
 
   // ---- falling LEDs ----------------------------------------------------
   // 5mm through-hole LEDs drifting down the page. Some are lit, some blink.
@@ -1483,7 +1454,6 @@
     el.addEventListener('mouseleave', hidePeeks);
   });
 
-  document.getElementById('rev-date').textContent = new Date().getFullYear();
 </script>
 
 </body>
