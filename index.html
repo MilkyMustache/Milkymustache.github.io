@@ -267,6 +267,8 @@
   @media (max-width: 760px){ .d-stats{ grid-template-columns: repeat(2, 1fr); } .d-photos{ grid-template-columns: 1fr; } .d-awards li{ grid-template-columns: 84px 1fr; } }
 
   /* ---------- wood: why I build ---------- */
+  .wood-stage .l-word{ font-size: clamp(3rem, 9vw, 6.6rem); }
+  #detail-wood .w-essay{ margin-top: 34px; }
   .w-big{ max-width: 24ch; font-family: var(--serif); font-weight: 300; font-size: clamp(1.8rem, 4.3vw, 3.3rem); line-height: 1.18; letter-spacing: -0.02em; max-width: 26ch; text-wrap: pretty; }
   .w-big em{ color: #C4691A; }
   .w-cols{ margin-top: 32px; display:grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; font-size: clamp(1.03rem, 1.5vw, 1.15rem); line-height: 1.65; }
@@ -1266,12 +1268,21 @@
     <!-- ================= WOOD: WHY I BUILD ================= -->
     <section id="wood">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <div><span class="kicker"><span class="num">04</span> / Why I build</span><h2>Small Sticks</h2></div>
-          <span class="idx">toothpicks &amp; popsicle sticks</span>
+        <div class="launcher-stage wood-stage reveal">
+          <button class="launcher" type="button" data-detail="detail-wood" aria-haspopup="dialog">
+            <span class="l-top"><span>04 / WHY I BUILD</span><span class="n">TOWERS &amp; BRIDGES</span></span>
+            <span class="l-word">Small Sticks</span>
+            <span class="l-hint">click to see what I make from wood →</span>
+          </button>
         </div>
+      </div>
 
-        <div class="w-essay reveal">
+      <div class="detail" id="detail-wood" role="dialog" aria-modal="true" aria-label="Small Sticks: why I build" tabindex="-1">
+        <div class="d-bar"><button class="v-close" type="button" data-close-detail>← Back</button></div>
+        <div class="d-wrap">
+        <span class="kicker">Why I build · toothpicks &amp; popsicle sticks</span>
+        <h2>Small Sticks</h2>
+        <div class="w-essay">
           <p class="w-big">A toothpick is almost nothing. You can snap one without thinking. But glue three into a triangle and they refuse to fold. <em>The wood didn't change. Only the relationship did.</em></p>
           <div class="w-cols">
             <p>I keep coming back to that idea. Strength isn't something a material has. It's something an arrangement earns. Twenty thousand fragile things, each leaning on its neighbors, can stand taller than any of them had a right to. I think that's true of more than toothpicks.</p>
@@ -1279,14 +1290,14 @@
           </div>
         </div>
 
-        <dl class="w-words reveal">
+        <dl class="w-words">
           <div class="card"><dt>Triangulation</dt><dd>The triangle is the only polygon that can't change shape unless a side breaks. Engineers call that rigidity. I think of it as a promise between three sticks.</dd></div>
           <div class="card"><dt>Load path</dt><dd>The route a force takes to the ground. Every structure is a conversation about where the weight goes next, and someone always has to answer.</dd></div>
           <div class="card"><dt>Buckling</dt><dd>How slender things fail: sideways, suddenly, and long before they're crushed. To build tall is to negotiate with it at every level.</dd></div>
           <div class="card"><dt>Tolerance</dt><dd>A hair off at the base is inches off at the top. Care compounds. So does carelessness.</dd></div>
         </dl>
 
-        <div class="w-build reveal">
+        <div class="w-build">
           <h3>The toothpick Eiffel Tower <small>17.32 ft · 20,000+ toothpicks · 400 glue sticks</small></h3>
           <ol class="w-steps">
             <li>
@@ -1308,7 +1319,7 @@
           </ol>
         </div>
 
-        <div class="w-build reveal">
+        <div class="w-build">
           <h3>The bridges <small>a lighter question: how little wood can hold how much?</small></h3>
           <div class="d-stats w-stats">
             <div><b>1st of 620</b><span>students in the whole school, with my junior-year bridge</span></div>
@@ -1335,9 +1346,10 @@
           </ol>
         </div>
 
-        <div class="w-pair reveal">
+        <div class="w-pair">
           <figure class="card"><img src="media/wood-heart.webp" alt="A faceted heart made of toothpicks, held up to a window" loading="lazy"><figcaption><b>A heart, made of triangles</b>June 2024. The same rule that holds up a tower, bent into something softer.</figcaption></figure>
           <figure class="card"><img src="media/wood-studio.webp" alt="The Spotlight Chicago studio with popsicle stick towers in front of the desk" loading="lazy"><figcaption><b>Towers in the studio</b>December 2025, on the set of WGN's Spotlight Chicago.</figcaption></figure>
+        </div>
         </div>
       </div>
     </section>
