@@ -217,6 +217,84 @@
     .top .wrap{ gap: 8px; } .top nav{ gap: 0; } .top nav a{ padding: 6px 9px; font-size: 13px; }
   }
 
+  /* ---------- bigger robotics slides + buttons on navy ---------- */
+  .slide.big h3{ font-size: clamp(2.3rem, 4.4vw, 3.9rem); }
+  .slide.big li{ font-size: clamp(17px, 1.75vw, 22px); margin-bottom: 12px; line-height: 1.5; }
+  .btn.accent, .btn.line{ cursor: pointer; font-family: inherit; }
+  .btn.accent{ border: 0; background: var(--accent); color: #1B1206; }
+  .btn.accent:hover{ background: var(--accent-glow); transform: translateY(-1px); }
+  .btn.line{ background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+  .btn.line:hover{ background: rgba(255,255,255,0.12); }
+
+  /* ---------- "more information" pages ---------- */
+  .detail{
+    position: fixed; inset: 0; z-index: 600; overflow-y: auto; overscroll-behavior: contain;
+    background: linear-gradient(#EAF5FC, #CFE7F7); color: var(--ink);
+    opacity: 0; visibility: hidden; transform: translateY(24px);
+    transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+  }
+  .detail.open{ opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease, transform .3s ease; }
+  .d-bar{ position: sticky; top: 0; z-index: 2; padding: 14px var(--gutter); pointer-events: none; }
+  .d-bar .v-close{ background: var(--ink); border-color: var(--ink); }
+  .d-bar .v-close:hover{ background: var(--line); }
+  .d-wrap{ max-width: 1060px; margin: 0 auto; padding: 24px var(--gutter) 90px; }
+  .d-wrap h2{ margin-top: 10px; font-family: var(--serif); font-weight: 300; font-size: clamp(2.8rem, 7.5vw, 5.6rem); line-height: .95; letter-spacing: -0.035em; }
+  .d-lead{ margin-top: 20px; max-width: 42ch; font-family: var(--serif); font-size: clamp(1.25rem, 2.2vw, 1.65rem); line-height: 1.4; }
+  .d-stats{ margin-top: 34px; display:grid; grid-template-columns: repeat(4, 1fr); gap: 20px 28px; padding: 22px 0; border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); }
+  .d-stats b{ display:block; font-family: var(--serif); font-weight: 300; font-size: clamp(2.1rem, 4.4vw, 3.2rem); line-height: 1; letter-spacing: -0.03em; color: #C4691A; }
+  .d-stats span{ display:block; margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .d-wrap > section{ padding: 54px 0 0; }
+  .d-wrap h3{ font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .d-wrap h3 small, .w-build h3 small{ display:block; margin-top: 8px; font-family: var(--sans, inherit); font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  .d-wrap h4{ margin-top: 34px; font-family: var(--serif); font-weight: 500; font-size: 1.4rem; }
+  .d-wrap section > p{ margin-top: 14px; max-width: 64ch; font-size: 17px; }
+  .d-list{ margin: 18px 0 0; padding: 0; list-style: none; max-width: 68ch; }
+  .d-list li{ padding: 14px 0; border-bottom: 1px solid var(--line-faint); font-size: 17px; }
+  .d-photos{ margin-top: 24px; display:grid; grid-template-columns: repeat(2, 1fr); gap: 20px 16px; align-items: start; }
+  .d-photos figure{ margin: 0; }
+  .d-photos .wide{ grid-column: 1 / -1; }
+  .d-photos img, .d-photos video{ width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display:block; border-radius: 12px; background: var(--navy); }
+  .d-photos img[src*="-cad"], .d-photos video[src*="-hs-"]{ object-fit: contain; background: #000; }
+  .d-photos .wide img, .d-photos .wide video{ aspect-ratio: 16 / 9; }
+  .d-photos figcaption{ margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .d-awards{ margin: 12px 0 0; padding: 0; list-style: none; }
+  .d-awards li{ display:grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line-faint); }
+  .d-awards b{ font-family: var(--serif); font-weight: 500; font-size: 1.2rem; color: #C4691A; }
+  .d-awards span{ font-size: 17px; font-weight: 500; }
+  .d-awards em{ display:block; font-style: normal; font-weight: 400; font-size: 14.5px; color: var(--muted); }
+  .d-links{ display:flex; flex-wrap: wrap; gap: 10px 24px; }
+  .d-links a{ font-weight: 600; text-underline-offset: 4px; }
+  @media (max-width: 760px){ .d-stats{ grid-template-columns: repeat(2, 1fr); } .d-photos{ grid-template-columns: 1fr; } .d-awards li{ grid-template-columns: 84px 1fr; } }
+
+  /* ---------- wood: why I build ---------- */
+  .w-big{ max-width: 24ch; font-family: var(--serif); font-weight: 300; font-size: clamp(1.8rem, 4.3vw, 3.3rem); line-height: 1.18; letter-spacing: -0.02em; max-width: 26ch; text-wrap: pretty; }
+  .w-big em{ color: #C4691A; }
+  .w-cols{ margin-top: 32px; display:grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; font-size: clamp(1.03rem, 1.5vw, 1.15rem); line-height: 1.65; }
+  .w-words{ margin: 48px 0 0; display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .w-words > div{ padding: 20px; }
+  .w-words dt{ font-family: var(--serif); font-style: italic; font-size: 1.5rem; line-height: 1.1; }
+  .w-words dd{ margin: 10px 0 0; font-size: 15px; color: var(--muted); }
+  .w-build{ margin-top: 72px; }
+  .w-build h3{ font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .w-steps{ margin: 26px 0 0; padding: 0; list-style: none; display:grid; grid-template-columns: repeat(4, 1fr); gap: 24px 16px; }
+  .w-steps img{ width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display:block; border-radius: 12px; background: #fff; box-shadow: var(--shadow); }
+  .w-steps img[src*="wood-tv"]{ object-position: 72% 50%; }
+  .w-date{ display:block; margin-top: 14px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); }
+  .w-steps h4{ margin-top: 4px; font-family: var(--serif); font-weight: 500; font-size: 1.3rem; line-height: 1.2; }
+  .w-steps p{ margin-top: 8px; font-size: 15px; color: var(--muted); }
+  .w-pair{ margin-top: 72px; display:grid; grid-template-columns: 1fr 1.6fr; gap: 16px; }
+  .w-pair figure{ margin: 0; overflow: hidden; display:flex; flex-direction: column; }
+  .w-pair img{ width: 100%; height: 380px; object-fit: cover; display:block; }
+  .w-pair figcaption{ padding: 16px 20px 20px; font-size: 15px; color: var(--muted); }
+  .w-pair b{ display:block; font-family: var(--serif); font-weight: 500; font-size: 1.3rem; color: var(--ink); }
+  @media (max-width: 960px){ .w-words, .w-steps{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px){
+    .w-cols, .w-words, .w-pair{ grid-template-columns: 1fr; }
+    .w-steps{ grid-template-columns: 1fr; } .w-steps img{ aspect-ratio: 4 / 3; } .w-pair img{ height: 260px; }
+  }
+  .exp-more{ appearance: none; margin-top: 12px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .exp-more:hover{ color: #C4691A; }
+
   /* ---------- just finished ---------- */
   .hero-left{ display:flex; flex-direction: column; align-items: flex-start; margin-bottom: 14px; }
   .latest-pill{
@@ -438,6 +516,7 @@
   .g-thumbs button.on{ border-color: var(--accent); color: #fff; }
   .scroll-hint{ position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%) rotate(-3deg); font-family: var(--hand); font-size: 22px; color: rgba(255,255,255,0.55); }
   body.viewer-open{ overflow: hidden; }
+  body.viewer-open .led-rail{ visibility: hidden; }
 
   /* ---------- world records ---------- */
   .stamp{ width: 120px; height: 120px; flex: none; color: var(--accent); animation: spin 22s linear infinite; }
@@ -647,6 +726,7 @@
         <a href="#education" class="hide-sm">Education</a>
         <a href="#projects">Projects</a>
         <a href="#records">Records</a>
+        <a href="#wood" class="hide-sm">Passion</a>
         <a href="#experience" class="hide-sm">Experience</a>
         <a href="#skills" class="hide-sm">Skills</a>
         <a href="#contact" class="cta">Contact</a>
@@ -727,7 +807,7 @@
           <div class="card latest-side">
             <img src="media/flappy-bird-build.webp" width="1160" height="885" alt="The finished Flappy Bird breadboard, covered in colored jumper wires around an 8x8 LED matrix and a seven-segment score display" loading="lazy">
             <div class="latest-text">
-              <p>The whole game runs on logic chips and 555 timers, with an 8x8 LED matrix for the screen and a seven-segment display for the score. No microcontroller, no software.</p>
+              <p>The whole game runs on logic chips and 555 timers, with an 8x8 LED matrix for the screen and a seven-segment display for the score. No microcontroller, no software. It won the Instructor's Award in ECE 145.</p>
               <button class="btn primary" type="button" data-open-project="0">See the full build →</button>
             </div>
           </div>
@@ -749,12 +829,15 @@
               <span class="school">University of Illinois Urbana-Champaign</span>
               <span class="date-pill">Expected May 2030</span>
             </div>
-            <p class="edu-meta">B.S. Electrical Engineering — James Scholar Honors Program</p>
+            <p class="edu-meta">B.S. Electrical Engineering — James Scholar Honors Program · 4.0 GPA</p>
             <div class="tag-row">
               <span class="tag-label">coursework</span>
               <span class="tag">Intro to Electronics</span>
               <span class="tag">First Year Design Laboratory</span>
-              <span class="tag">Intro Differential Equations</span>
+              <span class="tag">Differential Equations</span>
+              <span class="tag">Intro to Computing</span>
+              <span class="tag">Analog Signal Processing</span>
+              <span class="tag">Physics: Electricity &amp; Magnetism</span>
             </div>
           </div>
         </div>
@@ -795,12 +878,12 @@
           <div class="slide-inner">
             <div class="slide-text">
               <div class="s-meta"><span class="s-num">P—00</span><span class="status done">finished</span></div>
-              <h3>Flappy Bird, Built from Discrete Electrical Components</h3>
-              <div class="s-meta" style="margin-top:14px"><span class="s-role">NO MICROCONTROLLER · NO SOFTWARE</span></div>
+              <h3>Flappy Bird, Without a Microcontroller</h3>
+              <div class="s-meta" style="margin-top:14px"><span class="s-role">INSTRUCTOR'S AWARD · ECE 145</span><span class="s-role">SEP – DEC 2026</span></div>
               <ul>
-                <li>Engineered position-tracking logic for the bird and pipes using several cascaded 4-bit binary counters to represent x/y coordinates, replacing what would typically be software-based coordinate tracking.</li>
-                <li>Designed game logic, including scoring and collision detection, using logic gates, clock circuits, operational amplifiers, and 3-to-8 line decoders, with several feedback loops to simulate gravity and flying physics.</li>
-                <li>Developed the completed circuit in KiCad, integrating discrete logic with an 8x8 LED matrix as the display for the video game.</li>
+                <li>Engineered a finite state machine that turns the bits for the bird and pipe into signals for three separate 3-to-8 decoders, which drive an 8x8 LED matrix.</li>
+                <li>Designed five subsystems (bird height, pipe height, pipe position, collision detection, and pipe-hole logic) from 555 timers, adders, comparators, multiplexers, decoders, operational amplifiers, and logic gates.</li>
+                <li>Simulated and debugged the full circuit in Falstad, then built it on a breadboard with 28 ICs, over 10 decoupling capacitors, and over 20 resistors.</li>
               </ul>
               <div class="subsystems">
                 <span class="label">WHAT'S INSIDE</span>
@@ -839,20 +922,23 @@
         <article class="slide has-media">
           <div class="slide-inner">
             <div class="slide-text">
-              <div class="s-meta"><span class="s-num">P—01</span><span class="s-role">DORM PROJECT</span></div>
-              <h3>Kiwi, a Dorm Bathroom Door Sensor</h3>
+              <div class="s-meta"><span class="s-num">P—01</span><span class="s-role">SEP 2026 – NOW</span></div>
+              <h3>Kiwi: Dorm Bathroom Occupancy Detection</h3>
               <ul>
-                <li>Built a compact, battery-powered sensor unit that mounts on the wall beside a dorm bathroom door, with a laser distance sensor aimed at the door.</li>
-                <li>Soldered the circuit on perfboard: an ESP32 board, a VL53L0X time-of-flight sensor, and a voltage regulator fed by a two-cell battery pack.</li>
-                <li>Modeled the enclosure in CAD, with a slide-out tray for the electronics and batteries, and 3D printed it.</li>
+                <li>Built three ESP32 units that tell you whether a dorm bathroom is occupied. A time-of-flight sensor watches the door lock and detects when it turns.</li>
+                <li>Designed an event-driven MQTT system that sends each reading over campus Wi-Fi to an Upstash Redis database, with a public page hosted on Vercel.</li>
+                <li>Cut average power use by 92% with ESP32 sleep modes, taking battery life from one week to three months.</li>
+                <li>Pitched it as a business to the residence hall director. It's now awaiting approval from UIUC's assistant director of housing.</li>
               </ul>
               <div class="subsystems">
                 <span class="label">WHAT'S INSIDE</span>
                 <div class="chips">
                   <span class="chip">ESP32</span>
                   <span class="chip">VL53L0X distance sensor</span>
-                  <span class="chip">Voltage regulator</span>
-                  <span class="chip">Two-cell battery pack</span>
+                  <span class="chip">C++</span>
+                  <span class="chip">I²C</span>
+                  <span class="chip">MQTT</span>
+                  <span class="chip">Upstash Redis</span>
                   <span class="chip">3D-printed enclosure</span>
                 </div>
               </div>
@@ -872,15 +958,65 @@
           </div>
         </article>
 
-        <article class="slide">
+        <article class="slide has-media big">
           <div class="slide-inner">
             <div class="slide-text">
-              <div class="s-meta"><span class="s-num">P—02</span><span class="s-role">LEAD ELECTRICAL DESIGNER</span></div>
-              <h3>FIRST Robotics Competition — Robot Design</h3>
+              <div class="s-meta"><span class="s-num">P—02</span><span class="s-role">ELECTRICAL LEAD</span><span class="s-role">NOV 2024 – MAY 2026</span></div>
+              <h3>FTC 19652, Techineers</h3>
               <ul>
-                <li>Integrated analog sensors and control systems — cameras, motor encoders, and optical sensors — for game element tracking, improving odometry accuracy by 45% and enabling precise goal-scoring localization.</li>
-                <li>Built data-processing pipelines converting sensor input into control signals, using encoder feedback for PID-based motor control and AprilTag detection.</li>
+                <li>Led the electrical side of a robot that won the Control Award at Illinois State, set the state scoring record, and qualified for the World Championship.</li>
+                <li>Combined cameras, motor encoders, and optical sensors to track game pieces, improving odometry accuracy by 45%.</li>
+                <li>Finished in the top 0.22% worldwide for driver skills and top 2.31% for autonomous.</li>
               </ul>
+              <div class="cta-row">
+                <button class="btn accent" type="button" data-detail="detail-ftc">More information →</button>
+                <a class="btn line" href="https://www.ftc19652.org/" target="_blank" rel="noopener">Team website ↗</a>
+              </div>
+            </div>
+            <div class="slide-media gallery">
+              <div class="g-stage">
+                <a class="g-item on" href="media/ftc-silence.webp" target="_blank" rel="noopener"><img src="media/ftc-silence.webp" alt="Silence, the 2025-26 robot, lit in blue and magenta with its 19652 plate" loading="lazy"><span class="zoom-hint">OPEN FULL SIZE ↗</span></a>
+                <a class="g-item" href="media/ftc-silence-cad.webp" target="_blank" rel="noopener"><img src="media/ftc-silence-cad.webp" alt="Labeled CAD of Silence: hood, shooter, turret, camera, intake and drivetrain" loading="lazy"><span class="zoom-hint">OPEN FULL SIZE ↗</span></a>
+                <a class="g-item" href="media/ftc-black.webp" target="_blank" rel="noopener"><img src="media/ftc-black.webp" alt="The 2025-26 robot during the build, with its black frame and shooter" loading="lazy"><span class="zoom-hint">OPEN FULL SIZE ↗</span></a>
+                <a class="g-item" href="media/ftc-robot.webp" target="_blank" rel="noopener"><img src="media/ftc-robot.webp" alt="Rob-Ot, the 2024-25 robot, with its red 19652 plate and yellow mecanum wheels" loading="lazy"><span class="zoom-hint">OPEN FULL SIZE ↗</span></a>
+              </div>
+              <div class="g-thumbs">
+                <button type="button" class="on"><img src="media/ftc-silence.webp" alt="" loading="lazy"><span>Silence</span></button>
+                <button type="button"><img src="media/ftc-silence-cad.webp" alt="" loading="lazy"><span>CAD</span></button>
+                <button type="button"><img src="media/ftc-black.webp" alt="" loading="lazy"><span>Build</span></button>
+                <button type="button"><img src="media/ftc-robot.webp" alt="" loading="lazy"><span>Rob-Ot</span></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide has-media big">
+          <div class="slide-inner">
+            <div class="slide-text">
+              <div class="s-meta"><span class="s-num">P—03</span><span class="s-role">PRESIDENT · LEAD BUILDER</span><span class="s-role">OCT 2018 – MAY 2026</span></div>
+              <h3>VEX Robotics 2360X, Xenon</h3>
+              <ul>
+                <li>Built 12 robots over eight years, placing top three regionally and qualifying for State every year.</li>
+                <li>Ran the high school club as president: 8 teams of 5–6 people, with 5 of them qualifying for the Illinois VEX V5 State Championship.</li>
+                <li>Managed over $2,250 in material requests and led the executive team's meetings.</li>
+              </ul>
+              <div class="cta-row">
+                <button class="btn accent" type="button" data-detail="detail-vex">More information →</button>
+              </div>
+            </div>
+            <div class="slide-media gallery">
+              <div class="g-stage">
+                <video class="g-item on" data-autoplay src="media/vex-pb-score.mp4" poster="media/vex-pb-score.jpg" muted loop playsinline controls preload="none" aria-label="Silent video of the 2025-26 VEX robot scoring red and blue blocks in a long goal"></video>
+                <a class="g-item" href="media/vex-blue.webp" target="_blank" rel="noopener"><img src="media/vex-blue.webp" alt="The blue 2360X robot outside at night" loading="lazy"><span class="zoom-hint">OPEN FULL SIZE ↗</span></a>
+                <a class="g-item" href="media/vex-blue-drive.webp" target="_blank" rel="noopener"><img src="media/vex-blue-drive.webp" alt="Blue six-motor drive base seen from above" loading="lazy"><span class="zoom-hint">OPEN FULL SIZE ↗</span></a>
+                <video class="g-item" data-autoplay src="media/vex-hs-demo.mp4" poster="media/vex-hs-demo.jpg" muted loop playsinline controls preload="none" aria-label="Silent video of the 2024-25 VEX robot stacking rings on a stake"></video>
+              </div>
+              <div class="g-thumbs">
+                <button type="button" class="on"><img src="media/vex-pb-score.jpg" alt="" loading="lazy"><span>▶ Scoring</span></button>
+                <button type="button"><img src="media/vex-blue.webp" alt="" loading="lazy"><span>2360X</span></button>
+                <button type="button"><img src="media/vex-blue-drive.webp" alt="" loading="lazy"><span>Drive base</span></button>
+                <button type="button"><img src="media/vex-hs-demo.jpg" alt="" loading="lazy"><span>▶ 2024-25</span></button>
+              </div>
             </div>
           </div>
         </article>
@@ -888,7 +1024,7 @@
         <article class="slide has-media">
           <div class="slide-inner">
             <div class="slide-text">
-              <div class="s-meta"><span class="s-num">P—03</span><span class="s-role">PERSONAL PROJECT</span></div>
+              <div class="s-meta"><span class="s-num">P—04</span><span class="s-role">PERSONAL PROJECT</span></div>
               <h3>Arduino LED Array &amp; Embedded Control System</h3>
               <ul>
                 <li>Designed and built an interactive 30+ LED array driven by an Arduino, written in C++.</li>
@@ -905,7 +1041,7 @@
         <article class="slide">
           <div class="slide-inner">
             <div class="slide-text">
-              <div class="s-meta"><span class="s-num">P—04</span><span class="s-role">DUAL CREDIT ELECTRONICS PROJECT</span></div>
+              <div class="s-meta"><span class="s-num">P—05</span><span class="s-role">DUAL CREDIT ELECTRONICS PROJECT</span></div>
               <h3>Digital Birthday Display Circuit</h3>
               <ul>
                 <li>Designed a sequential digital circuit that displays a pre-stored birth date across six seven-segment displays: one button press steps the display from zero up to the stored date.</li>
@@ -919,7 +1055,7 @@
         <article class="slide">
           <div class="slide-inner">
             <div class="slide-text">
-              <div class="s-meta"><span class="s-num">P—05</span><span class="s-role">AI-ASSISTED HARDWARE ENGINEERING</span></div>
+              <div class="s-meta"><span class="s-num">P—06</span><span class="s-role">AI-ASSISTED HARDWARE ENGINEERING</span></div>
               <h3>Transformium AI Swarm</h3>
               <ul>
                 <li>Designed a multi-agent AI system where specialized agents across Mechanical, Electrical, and Systems teams collaborate under a chief coordinating agent to reduce single-model blind spots in combat-robot design.</li>
@@ -931,13 +1067,143 @@
           </div>
         </article>
       </div>
+
+      <!-- ---- "More information" pages, opened from the project slides ---- -->
+      <div class="detail" id="detail-ftc" role="dialog" aria-modal="true" aria-label="More about FTC 19652, Techineers" tabindex="-1">
+        <div class="d-bar"><button class="v-close" type="button" data-close-detail>← Back to projects</button></div>
+        <div class="d-wrap">
+        <span class="kicker">FIRST Tech Challenge · Naperville, Illinois</span>
+        <h2>Techineers, FTC 19652</h2>
+        <p class="d-lead">A student-run team from Naperville. I was the electrical lead for two seasons, which covered two very different robots, one state record, and a trip to the World Championship.</p>
+        <div class="d-stats">
+          <div><b>338</b><span>points without penalties, an Illinois state record (March 7, 2026)</span></div>
+          <div><b>0.22%</b><span>top worldwide for driver skills</span></div>
+          <div><b>2.31%</b><span>top worldwide for autonomous</span></div>
+          <div><b>3rd</b><span>Design Award, Ross Division at the World Championship</span></div>
+        </div>
+
+        <section>
+          <h3>What I worked on</h3>
+          <ul class="d-list">
+            <li><b>Electrical lead.</b> I led the electrical framework and took an active part in the design and build.</li>
+            <li><b>Knowing when we had the ball.</b> I connected a color sensor to an LED strip so the robot signaled the moment it picked one up. That cut 1–2 seconds from every cycle.</li>
+            <li><b>Knowing where we were.</b> We combined cameras, motor encoders, and optical sensors, which improved odometry accuracy by 45%.</li>
+            <li><b>Turning readings into motion.</b> I built the pipelines from sensor input to control signals, with encoder feedback for PID motor control and AprilTag detection.</li>
+            <li><b>Lighter, stronger parts.</b> I redesigned structural pieces to improve the load path and shorten moment arms, which cut 3D-print waste by 95%.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>Silence <small>Decode, 2025-26</small></h3>
+          <p>Our third design of the season. Seven subsystems (drivetrain, intake, transfer, turret, shooter, camera, and hood) work together to score as fast as possible. The name is a joke: we are not a quiet team.</p>
+          <div class="d-photos">
+            <figure class="wide"><a href="media/ftc-silence.webp" target="_blank" rel="noopener"><img src="media/ftc-silence.webp" alt="Silence, ready to compete" loading="lazy"></a><figcaption>Silence, ready to compete</figcaption></figure>
+            <figure><a href="media/ftc-silence-cad.webp" target="_blank" rel="noopener"><img src="media/ftc-silence-cad.webp" alt="Full CAD, with the subsystems labeled" loading="lazy"></a><figcaption>Full CAD, with the subsystems labeled</figcaption></figure>
+            <figure><a href="media/ftc-proto.webp" target="_blank" rel="noopener"><img src="media/ftc-proto.webp" alt="An earlier version, December 2025" loading="lazy"></a><figcaption>An earlier version, December 2025</figcaption></figure>
+            <figure><a href="media/ftc-black.webp" target="_blank" rel="noopener"><img src="media/ftc-black.webp" alt="The black frame coming together, January 2026" loading="lazy"></a><figcaption>The black frame coming together, January 2026</figcaption></figure>
+            <figure><a href="media/ftc-silence-reveal.webp" target="_blank" rel="noopener"><img src="media/ftc-silence-reveal.webp" alt="At the robot reveal" loading="lazy"></a><figcaption>At the robot reveal</figcaption></figure>
+          </div>
+          <p class="d-links"><a href="https://www.youtube.com/watch?v=TXQYwJGk7Go" target="_blank" rel="noopener">Watch the robot reveal ↗</a><a href="https://www.youtube.com/watch?v=BpwkBhur53s" target="_blank" rel="noopener">Watch the state record match ↗</a></p>
+        </section>
+
+        <section>
+          <h3>Rob-Ot <small>Into the Deep, 2024-25</small></h3>
+          <p>Six modular subsystems: drivetrain, claw, linear slide, tilt, arm, and odometry. Keeping them separate made repairs and upgrades faster. The plan was a quick autonomous, efficient cycling, and a level 3 ascent to finish. It reached 253 points in a league tournament final.</p>
+          <div class="d-photos">
+            <figure><a href="media/ftc-robot.webp" target="_blank" rel="noopener"><img src="media/ftc-robot.webp" alt="Rob-Ot on the workbench" loading="lazy"></a><figcaption>Rob-Ot on the workbench</figcaption></figure>
+            <figure><a href="media/ftc-robot-rear.webp" target="_blank" rel="noopener"><img src="media/ftc-robot-rear.webp" alt="Linear slides and drivetrain from behind" loading="lazy"></a><figcaption>Linear slides and drivetrain from behind</figcaption></figure>
+            <figure><a href="media/ftc-robot-cad.webp" target="_blank" rel="noopener"><img src="media/ftc-robot-cad.webp" alt="Full CAD, with the subsystems labeled" loading="lazy"></a><figcaption>Full CAD, with the subsystems labeled</figcaption></figure>
+          </div>
+          <p class="d-links"><a href="https://www.youtube.com/watch?v=fDAeioSEq9g" target="_blank" rel="noopener">Watch the 253-point match ↗</a></p>
+        </section>
+
+        <section>
+          <h3>Team awards while I was on the team</h3>
+          <h4>2025-26, Decode</h4>
+          <ul class="d-awards">
+            <li><b>3rd</b><span>Design Award<em>FIRST Championship, Ross Division</em></span></li>
+            <li><b>Record</b><span>Illinois state record, 338 points<em>March 7, 2026 · five-time record holder that season</em></span></li>
+            <li><b>Won</b><span>Winning Alliance Captain<em>Illinois State, and again in the Solomon Division</em></span></li>
+            <li><b>Won</b><span>Control Award<em>Illinois State</em></span></li>
+            <li><b>2nd</b><span>Control Award<em>Michiana Premier Event, Croft Division</em></span></li>
+            <li><b>Won</b><span>Inspire Award<em>League Tournament</em></span></li>
+            <li><b>Won</b><span>Winning Alliance Captain<em>League Tournament</em></span></li>
+            <li><b>Qualified</b><span>FIRST Championship and Multinational Tech Invitational<em></em></span></li>
+          </ul>
+          <h4>2024-25, Into the Deep</h4>
+          <ul class="d-awards">
+            <li><b>3rd</b><span>Think Award<em>Illinois State Championship</em></span></li>
+            <li><b>Won</b><span>Control Award<em>League Tournament</em></span></li>
+            <li><b>Finalist</b><span>Finalist Alliance Captain<em>League Tournament</em></span></li>
+            <li><b>Qualified</b><span>Illinois State Championship<em></em></span></li>
+          </ul>
+          <p class="d-links"><a href="https://www.ftc19652.org/awards" target="_blank" rel="noopener">Every award on the team site ↗</a><a href="https://www.ftc19652.org/robots" target="_blank" rel="noopener">All the robots ↗</a></p>
+        </section>
+        </div>
+      </div>
+
+      <div class="detail" id="detail-vex" role="dialog" aria-modal="true" aria-label="More about VEX Robotics 2360X" tabindex="-1">
+        <div class="d-bar"><button class="v-close" type="button" data-close-detail>← Back to projects</button></div>
+        <div class="d-wrap">
+        <span class="kicker">VEX V5 Robotics · Naperville, Illinois</span>
+        <h2>2360X, Xenon</h2>
+        <p class="d-lead">VEX is where I learned to build. Eight years of metal, gears, and rubber bands taught me that a robot is never finished. You only run out of time to improve it.</p>
+        <div class="d-stats">
+          <div><b>12</b><span>robots built</span></div>
+          <div><b>8</b><span>years competing</span></div>
+          <div><b>Top 3</b><span>regionally, every year</span></div>
+          <div><b>5 of 8</b><span>club teams that qualified for State</span></div>
+        </div>
+
+        <section>
+          <h3>What I worked on</h3>
+          <ul class="d-list">
+            <li><b>Designing and building.</b> I was lead designer and lead builder, taking each robot from first idea to competition.</li>
+            <li><b>Programming.</b> I also wrote code for the robot in my last season.</li>
+            <li><b>Running the club.</b> As president I led bimonthly executive meetings and handled applications, socials, and competitions.</li>
+            <li><b>Keeping 8 teams moving.</b> I checked materials and progress every two weeks with teams of 5–6 people, freshmen to seniors.</li>
+            <li><b>Managing the budget.</b> I handled over $2,250 in requests for robotics materials.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>The Push Back robot <small>2025-26</small></h3>
+          <p>The game: collect red and blue blocks, then push them into long goals. The robot pulls blocks up through a stack of rollers and out the top, and an arm at the front reaches under the loading tubes to empty them.</p>
+          <div class="d-photos">
+            <figure class="wide"><video src="media/vex-pb-score.mp4" poster="media/vex-pb-score.jpg" muted loop playsinline controls preload="none" aria-label="Scoring into the long goal"></video><figcaption>Scoring into the long goal</figcaption></figure>
+            <figure class="wide"><video src="media/vex-pb-drive.mp4" poster="media/vex-pb-drive.jpg" muted loop playsinline controls preload="none" aria-label="A practice run on the full field"></video><figcaption>A practice run on the full field</figcaption></figure>
+            <figure><a href="media/vex-pb-field.webp" target="_blank" rel="noopener"><img src="media/vex-pb-field.webp" alt="Lined up with a goal, October 2025" loading="lazy"></a><figcaption>Lined up with a goal, October 2025</figcaption></figure>
+            <figure><a href="media/vex-pb-rebuild.webp" target="_blank" rel="noopener"><img src="media/vex-pb-rebuild.webp" alt="Mid-rebuild, November 2025" loading="lazy"></a><figcaption>Mid-rebuild, November 2025</figcaption></figure>
+            <figure><a href="media/vex-pb-intake.webp" target="_blank" rel="noopener"><img src="media/vex-pb-intake.webp" alt="Intake rollers: chain, sprockets, and rubber bands" loading="lazy"></a><figcaption>Intake rollers: chain, sprockets, and rubber bands</figcaption></figure>
+            <figure><a href="media/vex-pb-linkage.webp" target="_blank" rel="noopener"><img src="media/vex-pb-linkage.webp" alt="Testing the front arm on its own" loading="lazy"></a><figcaption>Testing the front arm on its own</figcaption></figure>
+          </div>
+          <h4>Then I built it again, in blue</h4>
+          <p>For the end of the season, in March 2026, the robot came back in blue with a six-motor drive base and the 2360X plates.</p>
+          <div class="d-photos">
+            <figure class="wide"><a href="media/vex-blue.webp" target="_blank" rel="noopener"><img src="media/vex-blue.webp" alt="The finished blue robot" loading="lazy"></a><figcaption>The finished blue robot</figcaption></figure>
+            <figure><a href="media/vex-blue-drive.webp" target="_blank" rel="noopener"><img src="media/vex-blue-drive.webp" alt="Drive base: three motors on each side" loading="lazy"></a><figcaption>Drive base: three motors on each side</figcaption></figure>
+            <figure><a href="media/vex-blue-bench.webp" target="_blank" rel="noopener"><img src="media/vex-blue-bench.webp" alt="On the bench" loading="lazy"></a><figcaption>On the bench</figcaption></figure>
+          </div>
+        </section>
+
+        <section>
+          <h3>The High Stakes robot <small>2024-25</small></h3>
+          <p>The game: stack rings on stakes. This robot picks rings off the floor, carries them up a conveyor, and drops them onto a stake it holds in a clamp.</p>
+          <div class="d-photos">
+            <figure><video src="media/vex-hs-demo.mp4" poster="media/vex-hs-demo.jpg" muted loop playsinline controls preload="none" aria-label="Stacking rings on a stake"></video><figcaption>Stacking rings on a stake</figcaption></figure>
+            <figure><a href="media/vex-hs-rings.webp" target="_blank" rel="noopener"><img src="media/vex-hs-rings.webp" alt="Pulling a ring into the intake, February 2025" loading="lazy"></a><figcaption>Pulling a ring into the intake, February 2025</figcaption></figure>
+            <figure><a href="media/vex-hs-build.webp" target="_blank" rel="noopener"><img src="media/vex-hs-build.webp" alt="Early build, October 2024" loading="lazy"></a><figcaption>Early build, October 2024</figcaption></figure>
+          </div>
+        </section>
+        </div>
+      </div>
     </section>
 
     <!-- ================= WORLD RECORDS ================= -->
     <section id="records">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div><span class="kicker"><span class="num">03</span> / Passion</span><h2>World Records</h2></div>
+          <div><span class="kicker"><span class="num">03</span></span><h2>World Records</h2></div>
           <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
             <path id="stampPath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" fill="none"/>
             <text><textPath href="#stampPath">2× GUINNESS WORLD RECORDS · BUILT BY HAND · </textPath></text>
@@ -995,16 +1261,116 @@
       </div>
     </section>
 
+    <!-- ================= WOOD: WHY I BUILD ================= -->
+    <section id="wood">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><span class="kicker"><span class="num">04</span> / Why I build</span><h2>Small Sticks</h2></div>
+          <span class="idx">toothpicks &amp; popsicle sticks</span>
+        </div>
+
+        <div class="w-essay reveal">
+          <p class="w-big">A toothpick is almost nothing. You can snap one without thinking. But glue three into a triangle and they refuse to fold. <em>The wood didn't change. Only the relationship did.</em></p>
+          <div class="w-cols">
+            <p>I keep coming back to that idea. Strength isn't something a material has. It's something an arrangement earns. Twenty thousand fragile things, each leaning on its neighbors, can stand taller than any of them had a right to. I think that's true of more than toothpicks.</p>
+            <p>Gravity is the most honest teacher I've had. It doesn't care how many months you spent or how good the sketch looked. It checks every joint, every second, and it never grades on effort. When a tower is still standing in the morning, you know you told the truth all the way down.</p>
+          </div>
+        </div>
+
+        <dl class="w-words reveal">
+          <div class="card"><dt>Triangulation</dt><dd>The triangle is the only polygon that can't change shape unless a side breaks. Engineers call that rigidity. I think of it as a promise between three sticks.</dd></div>
+          <div class="card"><dt>Load path</dt><dd>The route a force takes to the ground. Every structure is a conversation about where the weight goes next, and someone always has to answer.</dd></div>
+          <div class="card"><dt>Buckling</dt><dd>How slender things fail: sideways, suddenly, and long before they're crushed. To build tall is to negotiate with it at every level.</dd></div>
+          <div class="card"><dt>Tolerance</dt><dd>A hair off at the base is inches off at the top. Care compounds. So does carelessness.</dd></div>
+        </dl>
+
+        <div class="w-build reveal">
+          <h3>The toothpick Eiffel Tower <small>17.32 ft · 20,000+ toothpicks · 400 glue sticks</small></h3>
+          <ol class="w-steps">
+            <li>
+              <a href="media/wood-sketch.webp" target="_blank" rel="noopener"><img src="media/wood-sketch.webp" alt="First rough pencil sketch of the tower" loading="lazy"></a>
+              <div><span class="w-date">AUG 2024</span><h4>A feeling, not a plan</h4><p>The first sketch has one real decision in it: four legs leaning on each other until they become one line.</p></div>
+            </li>
+            <li>
+              <a href="media/wood-plan.webp" target="_blank" rel="noopener"><img src="media/wood-plan.webp" alt="Notebook drawing of the Eiffel Tower with every section measured and scaled" loading="lazy"></a>
+              <div><span class="w-date">SEP 2024</span><h4>Borrowing from Eiffel</h4><p>I worked out the real tower platform by platform and scaled it down 46.2 to 1. The plan came to 21.3 feet in four sections: 4.03, 4.20, 5.71, and 7.36 feet.</p></div>
+            </li>
+            <li>
+              <a href="media/toothpick-tower.webp" target="_blank" rel="noopener"><img src="media/toothpick-tower.webp" alt="The finished toothpick Eiffel Tower" loading="lazy"></a>
+              <div><span class="w-date">OCT 2025</span><h4>Twenty thousand small decisions</h4><p>Triangle by triangle, the lattice went up. It finished shorter than that first plan, and a professional land surveyor measured it at 17.32 feet: a Guinness World Record.</p></div>
+            </li>
+            <li>
+              <a href="media/wood-tv.webp" target="_blank" rel="noopener"><img src="media/wood-tv.webp" alt="Eric showing the hosts of WGN's Spotlight Chicago how the sticks fit together, beside the Guinness certificate" loading="lazy"></a>
+              <div><span class="w-date">DEC 2025</span><h4>Explaining it on TV</h4><p>I brought towers and the certificate to WGN's Spotlight Chicago and showed the hosts how a handful of sticks holds itself up.</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="w-build reveal">
+          <h3>The bridge <small>a lighter question: how little wood can hold how much?</small></h3>
+          <ol class="w-steps">
+            <li>
+              <a href="media/bridge-first.webp" target="_blank" rel="noopener"><img src="media/bridge-first.webp" alt="Early wooden arch truss with crossed braces" loading="lazy"></a>
+              <div><span class="w-date">JAN 2025</span><h4>Start with the obvious shape</h4><p>An early truss: a thick arch of layered strips, a straight tie along the bottom, and crossed braces between them.</p></div>
+            </li>
+            <li>
+              <a href="media/bridge-pins.webp" target="_blank" rel="noopener"><img src="media/bridge-pins.webp" alt="Thin wood strips held to a curve on grid paper with colored pins" loading="lazy"></a>
+              <div><span class="w-date">DEC 29, 2025</span><h4>Draw it full size, then pin it down</h4><p>I drew the curve on grid paper and pinned thin strips along it while the glue set. Wood remembers the shape you make it wait in.</p></div>
+            </li>
+            <li>
+              <a href="media/bridge-lattice.webp" target="_blank" rel="noopener"><img src="media/bridge-lattice.webp" alt="Glued lattice arch lying on its full-size grid drawing" loading="lazy"></a>
+              <div><span class="w-date">DEC 31, 2025</span><h4>Fill the gap with triangles</h4><p>Two curves do little alone. A lattice between them makes them act as one deep beam for almost no extra weight.</p></div>
+            </li>
+            <li>
+              <a href="media/bridge-frame.webp" target="_blank" rel="noopener"><img src="media/bridge-frame.webp" alt="Two lattice arches joined into a 3D bridge frame, held by clamps" loading="lazy"></a>
+              <div><span class="w-date">JAN 2026</span><h4>Give it a third dimension</h4><p>Two flat arches, joined by cross-bracing so neither can tip sideways. Clamps, sandpaper, and patience.</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="w-pair reveal">
+          <figure class="card"><img src="media/wood-heart.webp" alt="A faceted heart made of toothpicks, held up to a window" loading="lazy"><figcaption><b>A heart, made of triangles</b>June 2024. The same rule that holds up a tower, bent into something softer.</figcaption></figure>
+          <figure class="card"><img src="media/wood-studio.webp" alt="The Spotlight Chicago studio with popsicle stick towers in front of the desk" loading="lazy"><figcaption><b>Towers in the studio</b>December 2025, on the set of WGN's Spotlight Chicago.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= EXPERIENCE ================= -->
     <section id="experience">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div><span class="kicker"><span class="num">04</span></span><h2>Experience</h2></div>
+          <div><span class="kicker"><span class="num">05</span></span><h2>Experience</h2></div>
           <span class="idx">where I've worked</span>
         </div>
         <!-- LinkedIn-style list. Add a job by copying one .exp-item.
              data-start / data-end are YYYY-MM; leave data-end empty for "Present". -->
         <div class="card exp-list reveal">
+          <article class="exp-item">
+            <span class="exp-logo" style="--logo:#13294B">iR</span>
+            <div class="exp-body">
+              <h3 class="exp-title">Electrical Team Member</h3>
+              <p class="exp-org">I-Robotics, PacBot · UIUC</p>
+              <p class="exp-dates" data-start="2026-08" data-end=""></p>
+              <ul>
+                <li>Redesigned the control board for an autonomous Pac-Man maze robot in KiCad, replacing 7 plug-in modules with a single ESP32-S3 PCB to save space and simplify the wiring.</li>
+                <li>Traced the original 22-signal control circuit, found unused current-sense and fault pins on all 4 motor drivers, and wired 8 new feedback signals to detect stalls and driver faults.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <span class="exp-logo" style="--logo:#E84A27">SDC</span>
+            <div class="exp-body">
+              <h3 class="exp-title">Mechatronics Sub-Team Member</h3>
+              <p class="exp-org">ASME Student Design Competition · UIUC</p>
+              <p class="exp-dates" data-start="2026-08" data-end=""></p>
+              <ul>
+                <li>Helped develop a cascade lift designed to raise 4.4 kg dumbbells 60 cm, comparing four design ideas and using AI to test whether each was physically feasible.</li>
+                <li>Designed the electrical control system for a Raspberry Pi 5 robot with 14 actuators (9 DC motors, 2 steppers, 3 servos) across 4 subsystems, with fuses and a power switch for protection.</li>
+              </ul>
+            </div>
+          </article>
+
           <article class="exp-item">
             <span class="exp-logo" style="--logo:#6B2C91">PW</span>
             <div class="exp-body">
@@ -1023,10 +1389,15 @@
           <article class="exp-item">
             <span class="exp-logo" style="--logo:#F57E25">FTC</span>
             <div class="exp-body">
-              <h3 class="exp-title">Builder</h3>
-              <p class="exp-org">FIRST Tech Challenge</p>
-              <p class="exp-dates" data-start="2024-12" data-end="2026-05"></p>
+              <h3 class="exp-title">Electrical Lead</h3>
+              <p class="exp-org">FIRST Tech Challenge, Team 19652 Techineers</p>
+              <p class="exp-dates" data-start="2024-11" data-end="2026-05"></p>
               <p class="exp-loc">Naperville, Illinois, United States · On-site</p>
+              <ul>
+                <li>Led the electrical framework for a team that qualified for the Illinois State and World Championships, reaching the top 0.22% worldwide in driver skills and 2.31% in autonomous.</li>
+                <li>Connected a color sensor to an LED strip to signal ball intake, cutting cycle time by 1–2 seconds, and redesigned structural pieces to cut 3D-print waste by 95%.</li>
+              </ul>
+              <button class="exp-more" type="button" data-detail="detail-ftc">See the robots and awards →</button>
             </div>
           </article>
 
@@ -1055,6 +1426,11 @@
                   <p class="exp-dates" data-start="2018-10" data-end="2026-03"></p>
                 </li>
               </ol>
+              <ul>
+                <li>Led the high school club as president: 8 teams of 5–6 people, 5 of which qualified for the Illinois VEX V5 State Championship.</li>
+                <li>Built 12 robots in eight years, placing top three regionally and qualifying for State every year.</li>
+              </ul>
+              <button class="exp-more" type="button" data-detail="detail-vex">See the robots →</button>
             </div>
           </article>
 
@@ -1095,14 +1471,22 @@
     <section id="awards">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div><span class="kicker"><span class="num">05</span></span><h2>Awards</h2></div>
+          <div><span class="kicker"><span class="num">06</span></span><h2>Awards</h2></div>
           <span class="idx">trophy shelf</span>
         </div>
         <div class="awards-layout">
           <div>
             <div class="award reveal">
+              <span class="date">DEC 2026</span>
+              <span class="title">Instructor's Award, ECE 145 <em>— Flappy Bird, chosen from over 51 students</em></span>
+            </div>
+            <div class="award reveal">
               <span class="date">MAR 2026</span>
               <span class="title">3rd Place, Design Award <em>— Ross Division, FIRST Tech Challenge World Championship</em></span>
+            </div>
+            <div class="award reveal">
+              <span class="date">MAR 2026</span>
+              <span class="title">Control Award, Winning Alliance Captain, and State Record (338 points) <em>— Illinois State, FTC 19652</em></span>
             </div>
             <div class="award reveal">
               <span class="date">FEB 2026</span>
@@ -1117,12 +1501,6 @@
               <span class="title">Previous Guinness World Record Holder <em>— Tallest Popsicle Stick Structure (20.20 ft)</em></span>
             </div>
           </div>
-          <!-- Hidden automatically until media/bridge-structure.jpg exists -->
-          <figure class="award-figure reveal" id="bridgeFigure">
-            <img src="media/bridge-structure.jpg" alt="Record-setting toothpick structure" loading="lazy"
-                 onerror="document.getElementById('bridgeFigure').remove()">
-            <figcaption class="cap"><span>FIG. 2 — RECORD STRUCTURE</span><span>OCT 2025</span></figcaption>
-          </figure>
         </div>
       </div>
     </section>
@@ -1131,7 +1509,7 @@
     <section id="skills">
       <div class="wrap">
         <div class="sec-head reveal">
-          <div><span class="kicker"><span class="num">06</span></span><h2>Skills</h2></div>
+          <div><span class="kicker"><span class="num">07</span></span><h2>Skills</h2></div>
           <span class="idx">parts list</span>
         </div>
         <div class="skills-grid">
@@ -1158,7 +1536,7 @@
     <div class="wrap">
       <div class="contact-card reveal">
         <div>
-          <span class="kicker">07 / Contact</span>
+          <span class="kicker">08 / Contact</span>
           <h2 class="contact-big">Let's build <em>something.</em></h2>
           <p class="contact-sub">Open to research, internships, and project teams in circuits, embedded systems, and robotics. Based in Naperville, Illinois.</p>
         </div>
@@ -1179,7 +1557,8 @@
     "Circuit Design","Soldering","Electrical Component Knowledge","3D Printing","Electrical Troubleshooting",
     "Arduino","Breadboard Design","FPGA","Motor Drivers","Encoders","IMUs",
     "Cameras","Servo Systems","Sensor Integration","Gates","Registers",
-    "Flip-Flops","Transistor Circuits"
+    "Flip-Flops","Transistor Circuits","PCB Design","ESP32","Raspberry Pi","I²C",
+    "Power Distribution","Voltage Regulation","Mechanical-Electrical Integration","Technical Sketching"
   ];
   const swSkills = ["Java","Python","C++"];
   const toolSkills = ["KiCad","Multisim","Falstad","LTspice","Fusion 360","Onshape","Oscilloscope","Multimeter","Serial Plotter"];
@@ -1400,6 +1779,37 @@
       syncSlideVideos();
     }));
   });
+
+  // "More information" pages, opened from a slide or from Experience
+  let detailOpener = null;
+  const openDetailEl = () => document.querySelector('.detail.open');
+  function closeDetail(){
+    const d = openDetailEl(); if(!d) return;
+    d.classList.remove('open');
+    d.querySelectorAll('video').forEach(v => v.pause());
+    if(!viewer.classList.contains('open')) document.body.classList.remove('viewer-open');
+    if(detailOpener) detailOpener.focus({ preventScroll: true });
+    syncSlideVideos();
+  }
+  document.querySelectorAll('[data-detail]').forEach(b => b.addEventListener('click', () => {
+    const d = document.getElementById(b.dataset.detail);
+    detailOpener = b;
+    d.querySelector('[data-close-detail]').textContent = viewer.classList.contains('open') ? '← Back to projects' : '← Back';
+    d.classList.add('open'); d.scrollTop = 0;
+    document.body.classList.add('viewer-open');
+    viewer.querySelectorAll('video').forEach(v => v.pause());
+    d.focus({ preventScroll: true });
+  }));
+  document.querySelectorAll('[data-close-detail]').forEach(b => b.addEventListener('click', closeDetail));
+  addEventListener('keydown', e => {           // while a page is open, keys belong to it
+    if(!openDetailEl()) return;
+    e.stopPropagation();
+    if(e.key === 'Escape') closeDetail();
+  }, true);
+  const detailVideos = new IntersectionObserver(es => es.forEach(e => {
+    e.isIntersecting && e.target.closest('.detail').classList.contains('open') ? play(e.target) : e.target.pause();
+  }), { threshold: 0.4 });
+  document.querySelectorAll('.detail video').forEach(v => detailVideos.observe(v));
 
   let viewerOpener = launcher;
   function openViewer(i = 0){
